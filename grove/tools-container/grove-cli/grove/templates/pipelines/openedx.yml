@@ -1,0 +1,47 @@
+
+variables:
+  DOCKER_BUILDKIT: 1
+  DOCKER_TLS_CERTDIR: ""
+  DOCKER_BUILDKIT_PARALLELISM: 2
+
+stages:
+  - grove_prepare
+  - grove_build
+  - grove_deploy
+
+.grove_prepare_common:
+  extends: .common
+  stage: grove_prepare
+  script:
+    - $SCRIPTS_DIR/tf.sh init
+    - grove venv update $INSTANCE_NAME
+    - grove predeploy $INSTANCE_NAME
+
+.grove_build_common:
+  extends: .common
+  stage: grove_build
+  services:
+    - name: docker:24-dind
+      entrypoint: [ "sh", "-c", "dockerd-entrypoint.sh ${DOCKER_DAEMON_ARGS}" ]
+  script:
+    - $SCRIPTS_DIR/tf.sh init
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - printf "debug = true\n[worker.oci]\n  max-parallelism = $DOCKER_BUILDKIT_PARALLELISM\n[registry.\"docker.io\"]\n  mirrors = [\"${CUSTOM_DOCKER_REGISTRY:-https://registry-1.docker.io}\"]" > ~/buildkitd.toml
+    - docker buildx create --use --config ~/buildkitd.toml
+    - docker buildx install
+    - grove tutor buildimage $INSTANCE_NAME $IMAGE_NAME
+        --edx-platform-repository="$EDX_PLATFORM_REPOSITORY"
+        --edx-platform-version="$EDX_PLATFORM_VERSION"
+
+.grove_deploy_common:
+  extends: .common
+  stage: grove_deploy
+  services:
+    - name: docker:24-dind
+      entrypoint: [ "sh", "-c", "dockerd-entrypoint.sh ${DOCKER_DAEMON_ARGS}" ]
+  script:
+    - $SCRIPTS_DIR/tf.sh init
+    - mkdir -p ${HOME}/.kube
+    - ${SCRIPTS_DIR}/tf.sh output -raw kubeconfig > ${HOME}/.kube/config
+    - grove deploy $INSTANCE_NAME
+    - grove postdeploy $INSTANCE_NAME

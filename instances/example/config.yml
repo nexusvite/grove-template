@@ -1,0 +1,105 @@
+# Unique ID of the instance within the cluster
+ID: example
+
+# Specify enabled plugins
+PLUGINS:
+  #  - ecommerce
+  #  - discovery
+  #  - xqueue
+  - mfe
+  - s3
+  - forum
+  - grove
+  - newrelic
+  - k8s_harmony
+
+# Prevent Tutor from deploying MySQL server so that we can use an external database
+RUN_MYSQL: false
+
+# Allow Tutor to deploy Redis
+RUN_REDIS: true
+
+# Prevent Tutor from deploying MongoDB so that we can use an external database
+RUN_MONGODB: false
+
+# Prevent Tutor from deploying load balancer. Use Caddy only for proxy
+ENABLE_WEB_PROXY: false
+ENABLE_HTTPS: true
+
+# Specify platform repository and version to build image
+EDX_PLATFORM_REPOSITORY: https://github.com/openedx/edx-platform.git
+EDX_PLATFORM_VERSION: open-release/sumac.1
+OPENEDX_COMMON_VERSION: open-release/sumac.1
+
+# Configure domains for LMS, Studio and MFEs.
+LMS_HOST: example.com
+PREVIEW_LMS_HOST: preview.example.com
+CMS_HOST: studio.example.com
+MFE_HOST: apps.example.com
+
+SITE_CONFIG:
+  version: 0
+
+# Other settings
+OPENEDX_SECRET_KEY: secretkey
+JWT_RSA_PRIVATE_KEY: |
+  -----BEGIN RSA PRIVATE KEY-----
+  MIIEowIBAAKCAQEA6jcfF+4CAOwbijcPlWXz6poMHI2KS+OzzpmBfdEi1ZVHUMCl
+  xnSgLOo5PtHaVYE7cg0MXrpe15Nyk826Efd4WB+pDACUuK5UshjurGi2HWOpNQ3C
+  M+NQOMpb98fJADa/2XcA28sKAZCPYUwRRACCPfLeQDqqhnSDr/+/qjp2ebipggfy
+  zzQCw7Ll2L5n8h5CovTHRFBFrz9jYGPTkENIlCxTibG47TZIl9XLqvv28W/Ug64G
+  7cuH+JyMCzNpiujABiFwW9wJZg0AGZshKNMdF0N3uPwjTL0EjaZYFFZck+Dprhi6
+  LA1Y+m+QnVMNFEn9q2zPzgd4R9TMEYzrgZ0ZCQIDAQABAoIBADkX0bkMGCnwZDA3
+  htF0xlYoUg59xDoGmhShH8szOUoWNwmsxFxRnqAEQosZLZ9NPtfo7VyEEs17EGGO
+  My7hA9F7ekJGO/qe6F93q2qUpdwZKKyZm375iNsnHO8UIN+v+OlCVI+/eUNzYTgn
+  Ckho1VbThrDifCIFcfprneWZlbrKvQcHAYVpNQTp61XOLrBYyQjlqv4Chdze86ym
+  mRy7jHKMlqN989f6+/MOqN9nl2ZHcPFCniXCPgf2S8CWmeqQwLgaNxGnWu6cFPGN
+  EGdkPQIicfOCwo8RWAj7T/DkQos4w+meZxr822pDowI8dIPPtQsnSgVacwe8NKX8
+  i47pCf8CgYEA8X6LVKK7K4u+U2F8OhtHuPcOn/wkn+VJ8PVsZ2XDIKj3CNLRne9P
+  +qUDZdaabAfsPJUZfwqB8tOdRnA5LwZMC7rqrtvZDR65tGc5zVEv+PGpSqh16SH3
+  B5HSZ1YciYxzyhZiX8qsWZWTPfQyI/Bm/x/Z6mjsaqSQRiJgP1sSfRsCgYEA+Eil
+  7aghNi2UmOFM9KWs2AVBsgT+0i226RPw3UD/GXR/cUCIYbmlV5Ysm+lRUifDj1Th
+  P/CMrDVknZshzRVye6pYOGmHy6L+Vzt6Xdekm+qTnNQRgNyyBR5zi8kD4wOHADn4
+  w13tHBeMpwxD0vtjnhqQPcCAid1y8KuvHpcrGKsCgYA/t+/zaOyR1NFnFrW8by5B
+  c458T/8p4UndNiRgM82EdJCZ12ZPkbE8pQV8fV9JWd3PLlgH2THobEV3LG0qJzMx
+  dSQu9vsSJyVAoGvz7JQHz1unw0M5PCj96k/lzCbDdDeo/rb+J2/KQ1kSY7hHG0tR
+  zYml/AFFMh6PIsrabKE4OQKBgA6igZ1TlrmR0Dt+tEGLbnfBP5EVuEt9RFXSxhTU
+  mvTOKCDt09wmzDcwc+qwwwlbrKxLLYfOTwxrjUW4+jITfI8LiG2y0r1PGzzbFaho
+  aJyEJDVPTsTQvXGNzPPFYoREFfYOdLpXU/2e6byC/ZB3HvUXzb7GFQ2LTxYemJDu
+  Ci1HAoGBAKc64xS1gBykNkRdTUUSoebiVU7QXgBbUWQrVkzZhrzvLDf1tcgz0AmE
+  JNHS983GtHcqfreTTfyiVhWDGGRCAIIV4RaITVPhIxgztPgMbWKvNu12EnCfklVD
+  7zOYdhlkNlKslKzqdEMBiX53wC+EETb0OArPzqkfB8I1tuzf2vON
+  -----END RSA PRIVATE KEY-----
+
+# The default comprehensive theme (edx-simple-theme) contains a NPM brand package.
+GROVE_COMPREHENSIVE_THEME_BRAND_PACKAGE_NAME: edx-simple-theme
+OPENEDX_EXTRA_PIP_REQUIREMENTS:
+  - dnspython
+
+# Prevent tutor from deploying test SMTP pods
+RUN_SMTP: false
+# Add SMTP details below
+SMTP_HOST: FILL_ME_IN
+SMTP_PORT: 25
+SMTP_USERNAME: FILL_ME_IN
+SMTP_PASSWORD: FILL_ME_IN
+SMTP_USE_TLS: true
+SMTP_USE_SSL: false
+
+# Harmony Setup
+K8S_HARMONY_NAMESPACE: harmony
+
+# K8S Namepsace for the instance's resources. Usually same as the ID.
+K8S_NAMESPACE: example
+
+# NewRelic
+NEWRELIC_ACCOUNT_ID: FILL_ME_IN
+NEWRELIC_API_KEY: FILL_ME_IN
+NEWRELIC_REGION_CODE: FILL_ME_IN # EU or US
+# NEWRELIC_SYNTHETICS_MONITORS:
+#   - name: basic monitoring
+#     recipient: noreply@example.com
+#     urls:
+#       - https://example.com/heartbeat
+#       - https://example.com/heartbeat?extended
+#       - https://studio.example.com/heartbeat

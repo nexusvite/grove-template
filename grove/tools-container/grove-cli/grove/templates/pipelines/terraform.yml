@@ -1,0 +1,39 @@
+# Infrastructure/Terraform related jobs
+# This file has job that extends .common from common.yml
+
+stages:
+  - terraform_init
+  - terraform_plan
+  - terraform_apply
+
+####################################################################################################
+## Create the Kubernetes cluster using Terraform
+####################################################################################################
+
+cluster infra init:
+  extends: .common
+  stage: terraform_init
+  script:
+    - cd ${GITLAB_TOFU_ROOT_DIR}
+    - $SCRIPTS_DIR/tf.sh init
+    - $SCRIPTS_DIR/tf.sh validate
+
+cluster infra plan:
+  extends: .common
+  stage: terraform_plan
+  script:
+    - cd ${GITLAB_TOFU_ROOT_DIR}
+    - $SCRIPTS_DIR/tf.sh plan
+    - $SCRIPTS_DIR/tf.sh plan-json
+  artifacts:
+    paths:
+      - ${GITLAB_TOFU_ROOT_DIR}/plan.cache
+    reports:
+      terraform: ${GITLAB_TOFU_ROOT_DIR}/plan.json
+
+cluster infra apply:
+  extends: .common
+  stage: terraform_apply
+  script:
+    - cd ${GITLAB_TOFU_ROOT_DIR}
+    - $SCRIPTS_DIR/tf.sh apply

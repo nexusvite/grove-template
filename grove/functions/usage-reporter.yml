@@ -1,0 +1,54 @@
+version: 1.0
+provider:
+  name: openfaas
+functions:
+  usage-reporter:
+    lang: python3-http
+    build_args:
+      PYTHON_VERSION: 3.12
+    handler: ./usage-reporter/usage_reporter
+    image: registry.gitlab.com/opencraft/dev/grove/usage-reporter:v1.3.0
+    environment:
+      read_timeout: 300s  
+      write_timeout: 300s  
+      upstream_timeout: 300s 
+      exec_timeout: 300s
+      REPORT_TYPE: single
+      S3_BUCKET_NAME: <FILL_ME_IN>
+      AWS_REGION: <FILL_ME_IN>
+    secrets:
+      - usage-report-aws-access-key-id
+      - usage-report-aws-secret-key
+      - usage-reporter-token
+      - usage-report-smtp-username
+      - usage-report-smtp-password
+    annotations:
+      topic: cron-function
+      schedule: "0 */6 * * *"
+  usage-reporter-monthly:
+    lang: python3-http
+    build_args:
+      PYTHON_VERSION: 3.12
+    handler: ./usage-reporter/usage_reporter
+    image: registry.gitlab.com/opencraft/dev/grove/usage-reporter:v1.3.0
+    environment:
+      read_timeout: 300s  
+      write_timeout: 300s  
+      upstream_timeout: 300s 
+      exec_timeout: 300s
+      REPORT_TYPE: aggregated
+      EMAIL_TO: <FILL_ME_IN>
+      EMAIL_FROM: <FILL_ME_IN>
+      SMTP_SERVER: <FILL_ME_IN>
+      SMTP_PORT: <FILL_ME_IN>
+      S3_BUCKET_NAME: <FILL_ME_IN>
+      AWS_REGION: <FILL_ME_IN>
+    secrets:
+      - usage-report-aws-access-key-id
+      - usage-report-aws-secret-key
+      - usage-reporter-token
+      - usage-report-smtp-username
+      - usage-report-smtp-password
+    annotations:
+      topic: cron-function
+      schedule: "59 23 1 */1 *"

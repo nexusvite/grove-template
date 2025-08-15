@@ -1,0 +1,11 @@
+tutor>=19,<20
+tutor-discovery>=19,<20
+tutor-ecommerce>=19,<20
+tutor-mfe>=19,<20
+tutor-xqueue>=19,<20
+tutor-forum>=19,<20
+
+git+https://github.com/hastexo/tutor-contrib-s3.git@v2.1.0
+git+https://gitlab.com/opencraft/dev/tutor-contrib-grove.git@e0cc2b4adcb20d253c28ec8d34d100afa1aa793b
+git+https://github.com/open-craft/tutor-contrib-newrelic.git@v19.0.0
+git+https://github.com/openedx/openedx-k8s-harmony.git@eef18510c139efd2171ad4b013933df88ccdba22#egg=tutor-contrib-harmony&subdirectory=tutor-contrib-harmony-plugin

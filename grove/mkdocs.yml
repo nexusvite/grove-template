@@ -1,0 +1,98 @@
+site_name: Grove Documentation
+site_url: https://grove.opencraft.com
+site_dir: public
+nav:
+  - Introduction: index.md
+  - Getting Started: getting-started.md
+  - User Guides:
+      - Automated PR sandboxes: user-guides/automated-pr-sandbox.md
+      - Kubernetes and Grove for beginners: user-guides/kubernetes-for-beginners.md
+      - Working Locally: user-guides/working-locally.md
+      - Deploying Instances: user-guides/deploying-instances.md
+      - Instance Configuration: user-guides/instance-configuration.md
+      - Cluster Configuration: user-guides/cluster-configuration.md
+      - Debugging Instances: user-guides/debugging-instances.md
+      - Working with Ocim: user-guides/working-with-ocim.md
+      - Cluster Teardown: user-guides/cluster-teardown.md
+      - Using custom database configuration: user-guides/use-custom-db-configuration.md
+  - Addons and Configuration:
+      - Custom Infrastructure Resources: addons/custom-infrastructure-resources.md
+      - Maintenance Mode: addons/maintenance-mode.md
+      - Multi-domain Setups: addons/multi-domain-setups.md
+      - Redirection Using Caddy: addons/caddy-redirection.md
+      - OpenFAAS: addons/openfaas.md
+      - Private Open edX Plugins: addons/private-edx-plugins.md
+      - Backup and Restore: addons/cluster-backups.md
+      - Tools Container: addons/tools-container.md
+      - Custom Scripts: addons/custom-scripts.md
+      - Cron jobs: addons/cron-jobs.md
+      - ALB Ingress and AWS WAF: addons/alb-ingress-and-waf.md
+  - Pipelines:
+      - Overview: pipelines/index.md
+      - Infrastructure: pipelines/infrastructure.md
+      - Create Instance: pipelines/create-instance.md
+      - Update Instance: pipelines/update-instance.md
+      - Archive Instance: pipelines/archive-instance.md
+      - Delete Instance: pipelines/delete-instance.md
+      - Build Image: pipelines/build-image.md
+      - Batch Upgrade: pipelines/batch-upgrade.md
+      - Infrastructure Destroy: pipelines/infrastructure-destroy.md
+  - Providers:
+      - AWS: providers/aws.md
+      - DigitalOcean: providers/digitalocean.md
+  - Instance Lifecycles: instance-lifecycles.md
+  - Troubleshooting: troubleshooting.md
+  - Monitoring:
+      - Cluster Monitoring: monitoring/cluster-monitoring.md
+      - Tracking Logs: monitoring/tracking-logs.md
+  - Utilities:
+      - Periodic Build Notifier: utilities/periodic-build-notifier.md
+  - Discoveries:
+      - Batch Redeployment: discoveries/0001-batch-redeployment.md
+      - Commit Based Deployment Pipeline: discoveries/0002-commit-based-deployment-pipeline.md
+      - Grove CLI: discoveries/0003-grove-cli.md
+      - Instance Backups: discoveries/0004-instance-backups.md
+      - Periodic Builds: discoveries/0005-periodic-builds.md
+      - Scaling Deployments: discoveries/0006-scaling-deployments.md
+      - Releases: discoveries/0007-releases.md
+      - Maintenance Pages: discoveries/0008-maintenance-pages.md
+      - Disaster Recovery: discoveries/0009-disaster-recovery.md
+      - Ocim v3: discoveries/0010-ocim-v3.md
+      - Environments per instance: discoveries/0011-instance-venvs.md
+      - Shared ElasticSearch load testing: discoveries/0012-shared-elasticsearch-load.md
+      - Roadmap of Grove to use Harmony and beyond: discoveries/0013-using-harmony-and-eliminate-vendor-locking.md
+  - Contributing to Grove: contributing.md
+theme:
+  name: material
+  logo: images/opencraft-logo.svg
+  custom_dir: docs/theme_overrides
+repo_url: https://gitlab.com/opencraft/dev/grove
+edit_uri: tree/master/docs/
+extra_css:
+  - css/opencraft-branding.css
+  - https://unpkg.com/mermaid@8/dist/mermaid.css
+extra_javascript:
+  - https://unpkg.com/mermaid@8/dist/mermaid.min.js
+plugins:
+  - search
+  - glightbox
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - toc:
+      permalink: true
+  - sane_lists: {}
+  - codehilite:
+      use_pygments: false
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_div_format
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.snippets
+  - def_list
+  - pymdownx.tabbed:
+      alternate_style: true

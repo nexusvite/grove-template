@@ -1,0 +1,364 @@
+{
+    "object_kind": "pipeline",
+    "object_attributes": {
+        "id": 1102352489,
+        "iid": 11700,
+        "name": null,
+        "ref": "main",
+        "tag": false,
+        "sha": "f4292f00399266dec3df3c446d3aeaca15fc0038",
+        "before_sha": "cae86afc41e289e068177b1676e1934da1d99957",
+        "source": "parent_pipeline",
+        "status": "success",
+        "detailed_status": "passed",
+        "stages": [
+            "grove_prepare",
+            "grove_build",
+            "grove_deploy"
+        ],
+        "created_at": "2023-12-11 09:22:01 UTC",
+        "finished_at": "2023-12-11 09:48:52 UTC",
+        "duration": 1604,
+        "queued_duration": 1,
+        "variables": [
+            {
+                "key": "COMMIT_MESSAGE",
+                "value": "[AutoDeploy][Update] pr-grove-test-upgrade|4\n"
+            },
+            {
+                "key": "DEPLOYMENT_BRANCH",
+                "value": "main"
+            },
+            {
+                "key": "DOCKER_BUILDKIT",
+                "value": "1"
+            },
+            {
+                "key": "DOCKER_TLS_CERTDIR",
+                "value": ""
+            },
+            {
+                "key": "GITLAB_TERRAFORM_IMAGES_VERSION",
+                "value": "v1.4.0"
+            },
+            {
+                "key": "GIT_SUBMODULE_STRATEGY",
+                "value": "recursive"
+            },
+            {
+                "key": "HELM_VERSION",
+                "value": "v3.12.3"
+            },
+            {
+                "key": "KUBECTL_VERSION",
+                "value": "v1.26.3"
+            },
+            {
+                "key": "TERRAFORM_VERSION",
+                "value": "1.5.6"
+            },
+            {
+                "key": "TF_VAR_cluster_domain",
+                "value": "staging.do.opencraft.hosting"
+            },
+            {
+                "key": "TF_VAR_cluster_name",
+                "value": "oc-stage-nyc3"
+            },
+            {
+                "key": "TF_VAR_cluster_provider",
+                "value": "digitalocean"
+            },
+            {
+                "key": "TF_VAR_do_region",
+                "value": "nyc3"
+            },
+            {
+                "key": "TF_VAR_enable_monitoring_ingress",
+                "value": "true"
+            },
+            {
+                "key": "TF_VAR_enable_openfaas",
+                "value": "true"
+            },
+            {
+                "key": "TF_VAR_enable_shared_elasticsearch",
+                "value": "true"
+            },
+            {
+                "key": "TF_VAR_gitlab_project_id",
+                "value": "34602668"
+            },
+            {
+                "key": "TF_VAR_max_worker_node_count",
+                "value": "11"
+            },
+            {
+                "key": "TF_VAR_min_worker_node_count",
+                "value": "3"
+            },
+            {
+                "key": "TF_VAR_mongodb_cluster_instance_size",
+                "value": "db-s-1vcpu-2gb"
+            },
+            {
+                "key": "TF_VAR_mysql_cluster_instance_size",
+                "value": "db-s-1vcpu-2gb"
+            },
+            {
+                "key": "TF_VAR_opensearch_persistence_size",
+                "value": "120Gi"
+            },
+            {
+                "key": "TF_VAR_vpc_ip_range",
+                "value": "10.10.10.0/24"
+            },
+            {
+                "key": "TF_VAR_worker_node_size",
+                "value": "m-4vcpu-32gb"
+            },
+            {
+                "key": "TOOLS_CONTAINER_IMAGE_NAME",
+                "value": "tools-container"
+            },
+            {
+                "key": "TOOLS_CONTAINER_IMAGE_VERSION",
+                "value": "0.22.0"
+            },
+            {
+                "key": "VELERO_VERSION",
+                "value": "v1.11.1"
+            }
+        ],
+        "url": "https://gitlab.com/opencraft/ops/grove-stage-digitalocean/-/pipelines/1102352489"
+    },
+    "merge_request": null,
+    "user": {
+        "id": 10035712,
+        "name": "Kaustav Banerjee",
+        "username": "kaustav_banerjee",
+        "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/10035712/avatar.png",
+        "email": "[REDACTED]"
+    },
+    "project": {
+        "id": 34602668,
+        "name": "Grove Stage - DigitalOcean",
+        "description": "Grove cluster for Staging environment on DigitalOcean (region NYC3).",
+        "web_url": "https://gitlab.com/opencraft/ops/grove-stage-digitalocean",
+        "avatar_url": null,
+        "git_ssh_url": "git@gitlab.com:opencraft/ops/grove-stage-digitalocean.git",
+        "git_http_url": "https://gitlab.com/opencraft/ops/grove-stage-digitalocean.git",
+        "namespace": "Operations",
+        "visibility_level": 0,
+        "path_with_namespace": "opencraft/ops/grove-stage-digitalocean",
+        "default_branch": "main",
+        "ci_config_path": ""
+    },
+    "commit": {
+        "id": "f4292f00399266dec3df3c446d3aeaca15fc0038",
+        "message": "[AutoDeploy][Update] pr-grove-test-upgrade|4\n",
+        "title": "[AutoDeploy][Update] pr-grove-test-upgrade|4",
+        "timestamp": "2023-12-11T14:49:30+05:30",
+        "url": "https://gitlab.com/opencraft/ops/grove-stage-digitalocean/-/commit/f4292f00399266dec3df3c446d3aeaca15fc0038",
+        "author": {
+            "name": "Kaustav Banerjee",
+            "email": "[REDACTED]"
+        }
+    },
+    "builds": [
+        {
+            "id": 5723021211,
+            "stage": "grove_prepare",
+            "name": "Prepare pr-grove-test-upgrade",
+            "status": "success",
+            "created_at": "2023-12-11 09:22:01 UTC",
+            "started_at": "2023-12-11 09:22:03 UTC",
+            "finished_at": "2023-12-11 09:23:41 UTC",
+            "duration": 98.540451,
+            "queued_duration": 0.95437,
+            "failure_reason": null,
+            "when": "on_success",
+            "manual": false,
+            "allow_failure": false,
+            "user": {
+                "id": 10035712,
+                "name": "Kaustav Banerjee",
+                "username": "kaustav_banerjee",
+                "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/10035712/avatar.png",
+                "email": "[REDACTED]"
+            },
+            "runner": {
+                "id": 28630274,
+                "description": "Docker based GitLab runner OpenCraft application",
+                "runner_type": "group_type",
+                "active": true,
+                "is_shared": false,
+                "tags": [
+                    "docker-runner"
+                ]
+            },
+            "artifacts_file": {
+                "filename": null,
+                "size": null
+            },
+            "environment": null
+        },
+        {
+            "id": 5723021215,
+            "stage": "grove_build",
+            "name": "Build pr-grove-test-upgrade - openedx",
+            "status": "success",
+            "created_at": "2023-12-11 09:22:01 UTC",
+            "started_at": "2023-12-11 09:23:46 UTC",
+            "finished_at": "2023-12-11 09:31:04 UTC",
+            "duration": 437.78626,
+            "queued_duration": 4.599653,
+            "failure_reason": null,
+            "when": "on_success",
+            "manual": false,
+            "allow_failure": false,
+            "user": {
+                "id": 10035712,
+                "name": "Kaustav Banerjee",
+                "username": "kaustav_banerjee",
+                "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/10035712/avatar.png",
+                "email": "[REDACTED]"
+            },
+            "runner": {
+                "id": 28630274,
+                "description": "Docker based GitLab runner OpenCraft application",
+                "runner_type": "group_type",
+                "active": true,
+                "is_shared": false,
+                "tags": [
+                    "docker-runner"
+                ]
+            },
+            "artifacts_file": {
+                "filename": null,
+                "size": null
+            },
+            "environment": null
+        },
+        {
+            "id": 5723021220,
+            "stage": "grove_deploy",
+            "name": "Deploy pr-grove-test-upgrade",
+            "status": "success",
+            "created_at": "2023-12-11 09:22:01 UTC",
+            "started_at": "2023-12-11 09:41:51 UTC",
+            "finished_at": "2023-12-11 09:48:52 UTC",
+            "duration": 421.31811,
+            "queued_duration": 1.010028,
+            "failure_reason": null,
+            "when": "on_success",
+            "manual": false,
+            "allow_failure": false,
+            "user": {
+                "id": 10035712,
+                "name": "Kaustav Banerjee",
+                "username": "kaustav_banerjee",
+                "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/10035712/avatar.png",
+                "email": "[REDACTED]"
+            },
+            "runner": {
+                "id": 28630274,
+                "description": "Docker based GitLab runner OpenCraft application",
+                "runner_type": "group_type",
+                "active": true,
+                "is_shared": false,
+                "tags": [
+                    "docker-runner"
+                ]
+            },
+            "artifacts_file": {
+                "filename": null,
+                "size": null
+            },
+            "environment": null
+        },
+        {
+            "id": 5723021212,
+            "stage": "grove_build",
+            "name": "Build pr-grove-test-upgrade - forum",
+            "status": "success",
+            "created_at": "2023-12-11 09:22:01 UTC",
+            "started_at": "2023-12-11 09:23:45 UTC",
+            "finished_at": "2023-12-11 09:25:26 UTC",
+            "duration": 101.781721,
+            "queued_duration": 3.20191,
+            "failure_reason": null,
+            "when": "on_success",
+            "manual": false,
+            "allow_failure": false,
+            "user": {
+                "id": 10035712,
+                "name": "Kaustav Banerjee",
+                "username": "kaustav_banerjee",
+                "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/10035712/avatar.png",
+                "email": "[REDACTED]"
+            },
+            "runner": {
+                "id": 28630274,
+                "description": "Docker based GitLab runner OpenCraft application",
+                "runner_type": "group_type",
+                "active": true,
+                "is_shared": false,
+                "tags": [
+                    "docker-runner"
+                ]
+            },
+            "artifacts_file": {
+                "filename": null,
+                "size": null
+            },
+            "environment": null
+        },
+        {
+            "id": 5723021214,
+            "stage": "grove_build",
+            "name": "Build pr-grove-test-upgrade - mfe",
+            "status": "success",
+            "created_at": "2023-12-11 09:22:01 UTC",
+            "started_at": "2023-12-11 09:23:45 UTC",
+            "finished_at": "2023-12-11 09:41:50 UTC",
+            "duration": 1084.109689,
+            "queued_duration": 3.900369,
+            "failure_reason": null,
+            "when": "on_success",
+            "manual": false,
+            "allow_failure": false,
+            "user": {
+                "id": 10035712,
+                "name": "Kaustav Banerjee",
+                "username": "kaustav_banerjee",
+                "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/10035712/avatar.png",
+                "email": "[REDACTED]"
+            },
+            "runner": {
+                "id": 28630274,
+                "description": "Docker based GitLab runner OpenCraft application",
+                "runner_type": "group_type",
+                "active": true,
+                "is_shared": false,
+                "tags": [
+                    "docker-runner"
+                ]
+            },
+            "artifacts_file": {
+                "filename": null,
+                "size": null
+            },
+            "environment": null
+        }
+    ],
+    "source_pipeline": {
+        "project": {
+            "id": 34602668,
+            "web_url": "https://gitlab.com/opencraft/ops/grove-stage-digitalocean",
+            "path_with_namespace": "opencraft/ops/grove-stage-digitalocean"
+        },
+        "job_id": 5723002435,
+        "pipeline_id": 1102349562
+    }
+}

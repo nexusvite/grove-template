@@ -1,0 +1,48 @@
+# Create service account for the usage report to get an access token,
+# to retrieve namespaces
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: pr-watcher
+  namespace: openfaas-fn
+secrets:
+  - name: pr-watcher-token
+---
+# Create an additional secret which binds to the service account. Kubernetes is not
+# allowing to create default secrets -- like the one generated upon service account
+# creation -- with specific names, so we need this token duplication workaround. Both
+# secrets will live in the cluster, and both will be automatically updated if needed.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: pr-watcher-token
+  namespace: openfaas-fn
+  annotations:
+    kubernetes.io/service-account.name: pr-watcher
+type: kubernetes.io/service-account-token
+---
+# Create a role to allow listing of pods and retrieving their logs in all namespaces,
+# hence we use ClusterRole.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: pr-watcher
+rules:
+  - apiGroups: [""]  # "" indicates the core API group
+    resources: ["namespaces", "pods"]
+    verbs: ["get", "list"]
+---
+# Bind the cluster role defined above to the cluster, allowing access to all namespaces.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: pr-watcher-global
+subjects:
+  - kind: ServiceAccount
+    name: pr-watcher
+    namespace: openfaas-fn
+roleRef:
+  kind: ClusterRole
+  name: pr-watcher
+  apiGroup: rbac.authorization.k8s.io

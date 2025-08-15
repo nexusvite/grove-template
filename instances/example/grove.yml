@@ -1,0 +1,24 @@
+IMAGE_BUILD_CONFIG:
+  mfe:
+    DOCKER_IMAGE_VAR: TUTOR_MFE_DOCKER_IMAGE
+  openedx:
+    DOCKER_IMAGE_VAR: TUTOR_DOCKER_IMAGE_OPENEDX
+
+THEMES:
+  - DEFAULT: true # Set to true if the theme should be used as the default theme
+    # Theme related configurations
+    COMPREHENSIVE_THEME_NAME: edx-simple-theme
+    COMPREHENSIVE_THEME_SOURCE_REPO: https://github.com/open-craft/edx-simple-theme.git
+    COMPREHENSIVE_THEME_VERSION: master
+
+    # Specify if scss variable override enabled
+    ENABLE_SIMPLE_THEME_SCSS_OVERRIDES: true
+
+    # Override scss variables
+    # Example -
+    # SIMPLE_THEME_SCSS_OVERRIDES:
+    #   footer-bg: '#FFFFFF'
+    #   header-bg: '#FFFFFF'
+
+    SIMPLE_THEME_SCSS_OVERRIDES: {}
+

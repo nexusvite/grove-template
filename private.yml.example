@@ -1,0 +1,52 @@
+---
+# DO NOT COMMIT THIS FILE
+#
+# (well, you can commit the .example one, but not the "real" one.)
+#
+# These are private variables.
+# You should set these in the GitLab UI at Settings > CI/CD > Variables
+#
+# You can use this repo on GitLab CI without a private.yml file existing.
+# However, if you need to be able to run Terraform from your local computer as well
+# (not just via GitLab CI), then you will also need to copy the values of these
+# private values into a private.yml file in your local copy of the repo
+# Then you can go
+#    cd my-project/control
+#    ./tf plan
+# to run things locally. Visit https://grove.opencraft.com/user-guides/working-locally/
+# and https://grove.opencraft.com/user-guides/cluster-configuration/
+# for more extensive documentation.
+variables:
+
+  # Your GitLab username
+  GITLAB_USERNAME: setme
+
+  # A GitLab personal access token with "api" scope. The associated user must have Maintainer access to that repository
+  # (required to use GitLab state backend, see https://docs.gitlab.com/user/infrastructure/iac/terraform_state/#use-your-gitlab-backend-as-a-remote-data-source).
+  # Create one at https://gitlab.com/-/user_settings/personal_access_tokens with "api" scope.
+  GITLAB_PASSWORD: setme
+
+  # If your team has already set up this repo and started using it, you can find the values for most of these
+  # in the GitLab UI at Settings > CI/CD > Variables. (Some of these may be personal or shared credentials, depending
+  # on how your team wants to set it up.)
+
+  # If your cluster is AWS, create an IAM user with full access and put its credentials here:
+  AWS_ACCESS_KEY_ID: setme
+  AWS_SECRET_ACCESS_KEY: setme
+
+  # AWS clusters use a shared MongoDB Atlas cluster. Put the project credentials here:
+  MONGODB_ATLAS_PUBLIC_KEY: setme
+  MONGODB_ATLAS_PRIVATE_KEY: setme
+
+  # If your cluster is DigitalOcean, create credentials at https://cloud.digitalocean.com/account/api/tokens and put them here:
+  DIGITALOCEAN_TOKEN: setme
+  TF_VAR_do_token: setme (same as DIGITALOCEAN_TOKEN)
+  SPACES_ACCESS_KEY_ID: setme
+  SPACES_SECRET_ACCESS_KEY: setme
+  TF_VAR_do_access_key_id: setme (same as SPACES_ACCESS_KEY_ID)
+  TF_VAR_do_secret_access_key: setme (same as SPACES_SECRET_ACCESS_KEY)
+
+  # Required to set up Terraform HTTP backend.
+  TF_VAR_gitlab_group_deploy_token_username: setme
+  TF_VAR_gitlab_group_deploy_token_password: setme
+  TF_VAR_gitlab_cluster_agent_token: setme

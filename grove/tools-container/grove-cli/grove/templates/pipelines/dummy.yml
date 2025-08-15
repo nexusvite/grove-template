@@ -1,0 +1,7 @@
+stages:
+  - dummy
+
+dummy:
+  stage: dummy
+  script:
+    - echo 'This is a dummy job!'

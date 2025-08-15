@@ -1,0 +1,5 @@
+template
+build
+*.pyc
+venv
+__pycache__

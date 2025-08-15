@@ -1,0 +1,17 @@
+
+variables:
+  DOCKER_BUILDKIT: 1
+  DOCKER_TLS_CERTDIR: "/certs"
+
+stages:
+  - grove_archive
+
+.grove_archive:
+  extends: .common
+  stage: grove_archive
+  services:
+    - name: docker:24-dind
+      entrypoint: [ "sh", "-c", "dockerd-entrypoint.sh ${DOCKER_DAEMON_ARGS}" ]
+  script:
+    - $SCRIPTS_DIR/tf.sh init
+    - grove archive $INSTANCE_NAME

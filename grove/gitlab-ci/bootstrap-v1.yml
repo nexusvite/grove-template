@@ -1,0 +1,66 @@
+# This pipeline is designed to be included from another repository, which includes this
+# "grove" repository as a submodule.
+
+# We use that checked out submodule to dynamically generate and run a "child" GitLab CI pipeline
+# https://docs.gitlab.com/ee/ci/parent_child_pipelines.html
+
+# It's unfortunately not necessary to just "include" the main.yml file directly into the main .gitlab-ci.yml
+# file, because "include" directives get parsed before submodules are checked out. But this is a cleaner separation
+# anyways.
+
+# include tools-container variables
+include:
+  - /tools-container/ci_vars.yml
+  - /gitlab-ci/triggered_jobs.yml
+  - /gitlab-ci/infra-tests.yml
+
+# Make sure submodules are checked out:
+variables:
+  GIT_SUBMODULE_STRATEGY: recursive
+  DOCKER_BUILDKIT: 1
+  DOCKER_TLS_CERTDIR: ""
+
+generate pipeline:
+  stage: build
+  image: registry.gitlab.com/opencraft/dev/grove/${TOOLS_CONTAINER_IMAGE_NAME}:${TOOLS_CONTAINER_IMAGE_VERSION}
+  script:
+    - echo $CI_COMMIT_MESSAGE
+    - grove pipeline "$CI_COMMIT_MESSAGE" generated.yml
+  artifacts:
+    paths:
+      - generated.yml
+  except:
+    - triggers
+  only:
+    variables:
+      - $CI_COMMIT_REF_NAME == $DEPLOYMENT_BRANCH
+
+child pipeline:
+  stage: deploy
+  resource_group: deployment
+  trigger:
+    include:
+      - artifact: generated.yml
+        job: generate pipeline
+    strategy: depend
+  variables:
+    # Pass the $CI_COMMIT_MESSAGE as an explicit variable, so the webhooks will contain
+    # the commit message overrides as variables. Otherwise, the commit message remains
+    # the original message.
+    COMMIT_MESSAGE: $CI_COMMIT_MESSAGE
+  except:
+    - triggers
+  only:
+    variables:
+      - $CI_COMMIT_REF_NAME == $DEPLOYMENT_BRANCH
+
+# Since all the other jobs only runs on $DEPLOYMENT_BRANCH, there is no pipeline during an MR. This
+# dummy job is only runs during a merge request. It helps us automatically merge deployment request
+# MRs if pipeline succeeds.
+dummy:
+  stage: build
+  script:
+    - echo 'This is a dummy job!'
+  only:
+    variables:
+      - $CI_COMMIT_REF_NAME != $DEPLOYMENT_BRANCH
